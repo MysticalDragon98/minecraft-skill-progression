@@ -44,6 +44,14 @@ public final class SkillProgressionState {
         playerSkills(player).get(skill).addExperience(amount);
     }
 
+    public static synchronized void addLevels(Player player, SkillType skill, int levels) {
+        if (levels <= 0) {
+            return;
+        }
+
+        playerSkills(player).get(skill).addLevels(levels);
+    }
+
     public static synchronized void load(Player player, ValueInput input) {
         EnumMap<SkillType, SkillProgress> skills = createSkills();
         ValueInput progressionInput = input.childOrEmpty(SAVE_KEY);
@@ -84,6 +92,7 @@ public final class SkillProgressionState {
 
         private SkillProgress(SkillType type) {
             this.type = type;
+            this.level = initialLevel(type);
         }
 
         public SkillType type() {
@@ -99,6 +108,10 @@ public final class SkillProgressionState {
         }
 
         public double experienceToNextLevel() {
+            if (type == SkillType.PLAYER_LEVEL) {
+                return PlayerProgressionRules.requiredExperienceForNextLevel(level);
+            }
+
             return BASE_EXPERIENCE * Math.pow(EXPERIENCE_FACTOR, level);
         }
 
@@ -115,8 +128,12 @@ public final class SkillProgressionState {
             }
         }
 
+        private void addLevels(int levels) {
+            level += levels;
+        }
+
         private void load(ValueInput input) {
-            level = Math.max(0, input.getIntOr(LEVEL_KEY, 0));
+            level = Math.max(initialLevel(type), input.getIntOr(LEVEL_KEY, initialLevel(type)));
             experience = Math.max(0.0D, input.getDoubleOr(EXPERIENCE_KEY, 0.0D));
 
             while (experience >= experienceToNextLevel()) {
@@ -135,6 +152,10 @@ public final class SkillProgressionState {
             copy.level = level;
             copy.experience = experience;
             return copy;
+        }
+
+        private static int initialLevel(SkillType type) {
+            return type == SkillType.PLAYER_LEVEL ? 1 : 0;
         }
     }
 }
