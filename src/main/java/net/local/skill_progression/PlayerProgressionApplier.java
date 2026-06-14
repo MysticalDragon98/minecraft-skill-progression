@@ -99,15 +99,33 @@ public final class PlayerProgressionApplier {
         return false;
     }
 
-    public static double adjustedIncomingDamage(Player player, DamageSource source, double amount) {
+    public static void clearTransientState(UUID uuid) {
+        LAST_WEAPON_SKILL.remove(uuid);
+        LAST_WEAPON_SWAP_TICK.remove(uuid);
+        WEAPON_SWAP_BONUS_COOLDOWN.remove(uuid);
+    }
+
+    public static void clearTransientState() {
+        LAST_WEAPON_SKILL.clear();
+        LAST_WEAPON_SWAP_TICK.clear();
+        WEAPON_SWAP_BONUS_COOLDOWN.clear();
+    }
+
+    public static double adjustedIncomingDamageBeforeArmor(Player player, DamageSource source, double amount) {
         int playerLevel = SkillProgressionState.level(player, SkillType.PLAYER_LEVEL);
-        double adjusted = amount * Math.max(0.0D, 1.0D - PlayerProgressionRules.naturalDefense(playerLevel));
+        double adjusted = amount;
 
         if (playerLevel >= 10 && source.is(DamageTypes.FALL)) {
             adjusted *= 0.92D;
         }
 
         return adjusted;
+    }
+
+    public static double adjustedIncomingDamageAfterArmor(Player player, double amount) {
+        int playerLevel = SkillProgressionState.level(player, SkillType.PLAYER_LEVEL);
+
+        return amount * Math.max(0.0D, 1.0D - PlayerProgressionRules.naturalDefense(playerLevel));
     }
 
     private static boolean allowDeath(LivingEntity entity, DamageSource source, float damageAmount) {

@@ -59,6 +59,19 @@ public final class SkillProgressionState {
         }
     }
 
+    public static synchronized void resetClientSnapshot() {
+        CLIENT_SKILLS.clear();
+        CLIENT_SKILLS.putAll(createSkills());
+    }
+
+    public static synchronized void forget(UUID uuid) {
+        PLAYER_DATA.remove(uuid);
+    }
+
+    public static synchronized void clearServerData() {
+        PLAYER_DATA.clear();
+    }
+
     public static synchronized int level(Player player, SkillType skill) {
         if (player.level().isClientSide()) {
             return CLIENT_SKILLS.get(skill).level();

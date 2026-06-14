@@ -21,6 +21,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(LivingEntity.class)
 public abstract class LivingEntityMixin {
@@ -32,7 +33,7 @@ public abstract class LivingEntityMixin {
         Entity attacker = source.getEntity();
 
         if (target instanceof Player playerTarget) {
-            amount = (float) PlayerProgressionApplier.adjustedIncomingDamage(playerTarget, source, amount);
+            amount = (float) PlayerProgressionApplier.adjustedIncomingDamageBeforeArmor(playerTarget, source, amount);
         }
 
         if (attacker instanceof LivingEntity mobAttacker && !(mobAttacker instanceof Player)) {
@@ -79,6 +80,15 @@ public abstract class LivingEntityMixin {
         applyWeaponSideEffects(player, target, weaponSkill, weapon);
 
         return (float) (amount * playerMultiplier * weaponMultiplier * hunterMultiplier);
+    }
+
+    @Inject(method = "getDamageAfterArmorAbsorb", at = @At("RETURN"), cancellable = true)
+    private void skillProgression$applyNaturalDefenseAfterArmor(DamageSource source, float amount, CallbackInfoReturnable<Float> cir) {
+        LivingEntity target = (LivingEntity) (Object) this;
+
+        if (target instanceof Player playerTarget) {
+            cir.setReturnValue((float) PlayerProgressionApplier.adjustedIncomingDamageAfterArmor(playerTarget, cir.getReturnValueF()));
+        }
     }
 
     @ModifyVariable(method = "addEffect(Lnet/minecraft/world/effect/MobEffectInstance;Lnet/minecraft/world/entity/Entity;)Z", at = @At("HEAD"), argsOnly = true, ordinal = 0)
