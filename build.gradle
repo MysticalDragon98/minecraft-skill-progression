@@ -13,7 +13,10 @@ base {
 dependencies {
     compileOnly files("${gradle.gradleUserHomeDir}/caches/fabric-loom/minecraftMaven/net/minecraft/minecraft-merged-deobf/${project.minecraft_version}/minecraft-merged-deobf-${project.minecraft_version}.jar")
     compileOnly "net.fabricmc:fabric-loader:${project.loader_version}"
+    compileOnly "net.fabricmc:sponge-mixin:0.17.3+mixin.0.8.7"
     compileOnly "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    compileOnly "it.unimi.dsi:fastutil:8.5.18"
+    compileOnly "org.jspecify:jspecify:1.0.0"
     compileOnly "org.slf4j:slf4j-api:2.0.17"
 }
 
