@@ -63,7 +63,7 @@ public class SkillProgressionClient implements ClientModInitializer {
         graphics.text(font, "Estadisticas", x + PANEL_PADDING, y + PANEL_PADDING, 0xFFFFFFFF);
 
         int rowY = y + PANEL_PADDING + font.lineHeight + 6;
-        for (SkillProgress skill : SkillProgressionState.skills()) {
+        for (SkillProgress skill : SkillProgressionState.skills(client.player)) {
             renderSkillRow(graphics, font, skill, x + PANEL_PADDING, rowY);
             rowY += rowHeight;
         }

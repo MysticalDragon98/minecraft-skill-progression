@@ -18,3 +18,5 @@ mc-mods build
 Reporta si la compilacion termina correctamente. Si falla, resume el error relevante y corrige el problema cuando sea posible.
 
 Luego commitea los cambios.
+
+Ejecuta la skill $validate para asegurarte que todo esta perfecto e itera hasta que este todo ok

@@ -34,7 +34,7 @@ Al principio del juego, la velocidad de minado esta configurada asi:
 
 La experiencia es independiente para las siguientes habilidades:
 
-- Picado a mano
+- Romper a mano: Aplica a cualquier bloque
 - Cavado con pala
 - Talado con hacha
 - Minado con pico
