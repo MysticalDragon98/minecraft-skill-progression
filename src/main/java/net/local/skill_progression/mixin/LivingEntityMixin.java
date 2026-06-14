@@ -12,6 +12,8 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.arrow.AbstractArrow;
+import net.minecraft.world.entity.projectile.arrow.ThrownTrident;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.effect.MobEffectInstance;
 import org.spongepowered.asm.mixin.Mixin;
@@ -44,9 +46,21 @@ public abstract class LivingEntityMixin {
             return amount;
         }
 
-        SkillType weaponSkill = CombatProgressionRules.matchingSkill(weaponStack(source, player));
+        ItemStack weapon = weaponStack(source, player);
+        SkillType weaponSkill = CombatProgressionRules.matchingSkill(weapon);
         if (weaponSkill == null) {
             return amount;
+        }
+
+        if (weaponSkill == SkillType.HOE_COMBAT && player.getCooldowns().isOnCooldown(weapon)) {
+            return 0.0F;
+        }
+
+        if (source.getDirectEntity() instanceof AbstractArrow && !(source.getDirectEntity() instanceof ThrownTrident)) {
+            double rangeMultiplier = CombatProgressionRules.rangeMultiplier(player, weaponSkill);
+            if (rangeMultiplier > 0.0D) {
+                amount = (float) (amount / rangeMultiplier);
+            }
         }
 
         int playerLevel = SkillProgressionState.level(player, SkillType.PLAYER_LEVEL);
@@ -62,7 +76,7 @@ public abstract class LivingEntityMixin {
             hunterMultiplier *= 1.08D;
         }
 
-        applyWeaponSideEffects(player, target, weaponSkill, weaponStack(source, player));
+        applyWeaponSideEffects(player, target, weaponSkill, weapon);
 
         return (float) (amount * playerMultiplier * weaponMultiplier * hunterMultiplier);
     }

@@ -40,7 +40,11 @@ public final class SkillMiningRules {
             return SkillType.PICKAXE_MINING;
         }
 
-        return null;
+        if (isSupportedMiningTool(stack)) {
+            return null;
+        }
+
+        return SkillType.HAND_MINING;
     }
 
     public static double miningSpeedMultiplier(Player player, SkillType skill) {
@@ -50,6 +54,12 @@ public final class SkillMiningRules {
 
     private static boolean isTool(ItemStack stack, TagKey<Item> tag) {
         return stack.typeHolder().is(tag);
+    }
+
+    private static boolean isSupportedMiningTool(ItemStack stack) {
+        return isTool(stack, ItemTags.SHOVELS)
+                || isTool(stack, ItemTags.AXES)
+                || isTool(stack, ItemTags.PICKAXES);
     }
 
     private static boolean isMineableWith(BlockState state, TagKey<Block> tag) {

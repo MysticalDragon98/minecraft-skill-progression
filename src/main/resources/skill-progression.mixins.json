@@ -3,9 +3,11 @@
   "package": "net.local.skill_progression.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "BowItemMixin",
     "CrossbowItemMixin",
     "LivingEntityMixin",
-    "PlayerMixin"
+    "PlayerMixin",
+    "TridentItemMixin"
   ],
   "injectors": {
     "defaultRequire": 1

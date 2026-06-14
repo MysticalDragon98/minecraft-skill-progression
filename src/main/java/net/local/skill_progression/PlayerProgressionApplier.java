@@ -141,12 +141,12 @@ public final class PlayerProgressionApplier {
             return;
         }
 
+        removeModifier(player, Attributes.ENTITY_INTERACTION_RANGE, WEAPON_RANGE_ID);
+
         if (!CombatProgressionRules.isRanged(skill)) {
             applyMultiplier(player, Attributes.ATTACK_SPEED, WEAPON_ATTACK_SPEED_ID, CombatProgressionRules.attackSpeedMultiplier(player, skill) - 1.0D);
-            removeModifier(player, Attributes.ENTITY_INTERACTION_RANGE, WEAPON_RANGE_ID);
         } else {
             removeModifier(player, Attributes.ATTACK_SPEED, WEAPON_ATTACK_SPEED_ID);
-            applyMultiplier(player, Attributes.ENTITY_INTERACTION_RANGE, WEAPON_RANGE_ID, CombatProgressionRules.rangeMultiplier(player, skill) - 1.0D);
         }
     }
 
