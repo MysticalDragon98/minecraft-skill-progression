@@ -10,6 +10,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -31,6 +32,17 @@ public abstract class PlayerMixin {
         }
 
         cir.setReturnValue((float) (originalSpeed * SkillMiningRules.miningSpeedMultiplier(player, skill)));
+    }
+
+    @ModifyVariable(method = "causeFoodExhaustion", at = @At("HEAD"), argsOnly = true, ordinal = 0)
+    private float skillProgression$applyHungerReduction(float exhaustion) {
+        Player player = (Player) (Object) this;
+
+        if (SkillProgressionState.level(player, SkillType.PLAYER_LEVEL) >= 10) {
+            return exhaustion * 0.95F;
+        }
+
+        return exhaustion;
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))

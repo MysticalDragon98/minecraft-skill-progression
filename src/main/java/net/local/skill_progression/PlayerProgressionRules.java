@@ -48,6 +48,34 @@ public final class PlayerProgressionRules {
         return 0.025D * levelFactor(level);
     }
 
+    public static double hunterDamageBonus(int playerLevel, int mobLevel, boolean boss) {
+        if (boss || playerLevel < 30 || playerLevel <= mobLevel) {
+            return 0.0D;
+        }
+
+        return Math.min(0.20D, (playerLevel - mobLevel) * 0.01D);
+    }
+
+    public static float negativeEffectDurationMultiplier(int level, boolean poison, boolean wither, boolean slowness, boolean weakness, boolean darkness) {
+        float multiplier = 1.0F;
+
+        if (level >= 25 && slowness) {
+            multiplier *= 0.90F;
+        }
+
+        if (level >= 40) {
+            if (poison || wither || weakness || darkness) {
+                multiplier *= 0.90F;
+            }
+
+            if (slowness) {
+                multiplier *= 0.85F;
+            }
+        }
+
+        return multiplier;
+    }
+
     public static double mobKillExperience(int playerLevel, int mobLevel, double baseExperience) {
         return baseExperience * levelDifferenceMultiplier(playerLevel, mobLevel);
     }

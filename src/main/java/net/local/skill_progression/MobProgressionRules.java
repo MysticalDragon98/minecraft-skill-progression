@@ -36,4 +36,16 @@ public final class MobProgressionRules {
     public static double speedMultiplier(MobScalingProfile profile, int level) {
         return profile.speedInitialMultiplier() + profile.speedGrowth() * levelFactor(level);
     }
+
+    public static double rangeMultiplier(MobScalingProfile profile, int level) {
+        return profile.rangeInitialMultiplier() + profile.rangeGrowth() * levelFactor(level);
+    }
+
+    public static double knockbackBonus(MobScalingProfile profile, int level) {
+        return profile.knockbackGrowth() * levelFactor(level);
+    }
+
+    public static double armorBonus(MobScalingProfile profile, int level) {
+        return profile.armorGrowth() * levelFactor(level);
+    }
 }
