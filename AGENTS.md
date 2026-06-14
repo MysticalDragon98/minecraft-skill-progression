@@ -1,8 +1,7 @@
 # Progression Mod
 
-**Fabric Loader:**  >=0.19.2
 **Minecraft:** 26.1.2
-**Fabric Loader:** >=0.19.2
+**Fabric Loader:** >=0.19.3
 **Java:** >=25
 **Fabric API:** 0.151.0+26.1.2
 
@@ -14,6 +13,12 @@ Debe compilarse e instalarse para esa misma versión.
 Este mod maneja la progresión del juego, mejorando la forma en que se hacen las cosas en el juego a traves del tiempo.
 
 Este mod cambia la forma en como se maneja la XP, la XP global se mantiene pero se agregan nuevas barras de XP internas que aumentan la cantidad requerida exponencialmente por un factor de *1.2, con cada nivel aumentando la caracteristica necesaria.
+
+## Estadisticas
+
+Al presionar una tecla configurable en las opciones, debe abrirse el **Panel de estadisticas**
+
+El **Panel de estadisticas** es un panel que aparece en la esquina superior derecha, el cual muestra barras de experiencia para cada skill, mostrando el nivel actual, pero no el boost aplicado
 
 ## Minado
 

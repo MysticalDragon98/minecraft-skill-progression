@@ -14,6 +14,9 @@
   "entrypoints": {
     "main": [
       "net.local.skill_progression.SkillProgressionMod"
+    ],
+    "client": [
+      "net.local.skill_progression.client.SkillProgressionClient"
     ]
   },
   "depends": {

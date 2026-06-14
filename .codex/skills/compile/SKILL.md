@@ -7,7 +7,7 @@ description: Compile the Minecraft Fabric progression mod after applying request
 
 Lee `AGENTS.md` antes de modificar o compilar el proyecto.
 
-Aplica los cambios solicitados sobre el codigo respetando las instrucciones del repositorio.
+Aplica los cambios no commiteados se ven en el AGENTS.md sobre el codigo respetando las instrucciones del repositorio.
 
 Ejecuta:
 
@@ -16,3 +16,5 @@ mc-mods build
 ```
 
 Reporta si la compilacion termina correctamente. Si falla, resume el error relevante y corrige el problema cuando sea posible.
+
+Luego commitea los cambios.
