@@ -1,0 +1,4 @@
+interface:
+  display_name: "Validate Progression Mod"
+  short_description: "Audit mod code against AGENTS.md"
+  default_prompt: "Use $validate to compare the progression mod code against AGENTS.md and report compliance."
