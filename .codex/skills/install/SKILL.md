@@ -8,7 +8,7 @@ description: Install the Minecraft Fabric progression mod into the local system.
 Instala el mod en el sistema local ejecutando:
 
 ```bash
-mc-tools install
+mc-mods install
 ```
 
 Reporta si la instalacion termina correctamente. Si falla, resume el error relevante y corrige el problema cuando sea posible.

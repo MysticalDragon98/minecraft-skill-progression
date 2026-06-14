@@ -12,7 +12,7 @@ Aplica los cambios solicitados sobre el codigo respetando las instrucciones del 
 Ejecuta:
 
 ```bash
-mc-tools build
+mc-mods build
 ```
 
 Reporta si la compilacion termina correctamente. Si falla, resume el error relevante y corrige el problema cuando sea posible.
